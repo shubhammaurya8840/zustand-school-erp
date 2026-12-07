@@ -227,8 +227,8 @@ export default function AccountantStudentsPage() {
 
       {/* Ledger Modal */}
       {selectedLedgerStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm">
-          <GlassCard padding="lg" className="max-w-xl w-full bg-white/95 shadow-2xl border-white/90">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/30 backdrop-blur-sm overflow-y-auto">
+          <GlassCard padding="lg" className="max-w-xl w-full my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl shadow-2xl border-white/80">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div>
                 <h4 className="text-sm font-black text-slate-800">
@@ -252,7 +252,7 @@ export default function AccountantStudentsPage() {
               </div>
             ) : (
               <div className="py-4 space-y-4 text-xs">
-                <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                     <div className="text-[10px] text-slate-400 uppercase font-bold">Total Assessed</div>
                     <div className="text-sm font-black text-slate-800 mt-0.5">

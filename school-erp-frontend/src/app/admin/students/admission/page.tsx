@@ -299,7 +299,7 @@ export default function AdminStudentAdmissionPage() {
             </Link>
             <Link
               href={`${basePath}/students`}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Roster</span>
@@ -327,7 +327,7 @@ export default function AdminStudentAdmissionPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {createdStudentAccount && (
-                  <div className="p-3 bg-white/90 rounded-xl border border-indigo-100 space-y-1 shadow-2xs">
+                  <div className="p-3 bg-white/65 backdrop-blur-md rounded-xl border border-indigo-100 space-y-1 shadow-2xs">
                     <span className="text-[10px] uppercase font-bold text-indigo-700 block">🎓 Student Login Account:</span>
                     <div className="text-xs">
                       <span className="text-slate-500 text-[11px]">ID / Username: </span>
@@ -341,7 +341,7 @@ export default function AdminStudentAdmissionPage() {
                 )}
 
                 {createdParentCreds && (
-                  <div className="p-3 bg-white/90 rounded-xl border border-indigo-100 space-y-1 shadow-2xs">
+                  <div className="p-3 bg-white/65 backdrop-blur-md rounded-xl border border-indigo-100 space-y-1 shadow-2xs">
                     <span className="text-[10px] uppercase font-bold text-emerald-700 block">👨‍👧 Parent Login Account:</span>
                     <div className="text-xs">
                       <span className="text-slate-500 text-[11px]">Username / Email: </span>

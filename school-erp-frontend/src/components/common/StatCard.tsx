@@ -68,18 +68,18 @@ export const StatCard: React.FC<StatCardProps> = ({
       {/* Subtle Top-Right Ambient Glow */}
       <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/40 blur-xl pointer-events-none" />
 
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center ${bgTint} ${iconColor} border border-white/60 shadow-xs`}
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${bgTint} ${iconColor} border border-white/60 shadow-xs`}
           >
-            <IconComponent className="w-5 h-5 stroke-[2.2]" />
+            <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
           </div>
-          <div>
-            <div className="text-2xl font-bold tracking-tight text-slate-800">
+          <div className="min-w-0 flex-1">
+            <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-800 truncate">
               {value}
             </div>
-            <div className="text-xs font-medium text-slate-500 mt-0.5">
+            <div className="text-xs font-medium text-slate-500 mt-0.5 truncate">
               {label}
             </div>
           </div>
@@ -87,10 +87,10 @@ export const StatCard: React.FC<StatCardProps> = ({
 
         {change && (
           <div
-            className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border shadow-2xs ${
+            className={`inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full border shadow-2xs shrink-0 ${
               isPositive
-                ? 'bg-emerald-50/90 text-emerald-700 border-emerald-200/60'
-                : 'bg-rose-50/90 text-rose-700 border-rose-200/60'
+                ? 'bg-emerald-50/80 text-emerald-700 border-emerald-200/60'
+                : 'bg-rose-50/80 text-rose-700 border-rose-200/60'
             }`}
           >
             {isPositive ? (
@@ -104,9 +104,9 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       {subValue && (
-        <div className="mt-3 pt-2 border-t border-slate-100/70 text-[11px] text-slate-500 flex items-center justify-between">
-          <span>{subValue}</span>
-          <span className="text-[10px] text-amber-600/90 font-medium">Verified Demo</span>
+        <div className="mt-3 pt-2 border-t border-slate-100/70 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-1">
+          <span className="truncate">{subValue}</span>
+          <span className="text-[10px] text-amber-600/90 font-medium shrink-0">Live DB</span>
         </div>
       )}
     </GlassCard>

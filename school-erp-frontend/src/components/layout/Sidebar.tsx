@@ -150,32 +150,33 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed lg:sticky top-0 lg:top-[65px] left-0 h-screen lg:h-[calc(100vh-65px)] w-64 z-50 lg:z-30 p-3 sm:p-4 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:sticky top-0 lg:top-[65px] left-0 h-[100dvh] lg:h-[calc(100dvh-65px)] w-[min(16rem,85vw)] sm:w-64 z-50 lg:z-30 p-3 sm:p-4 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Frosted Panel Box */}
         <div className="glass-panel w-full h-full rounded-2xl p-3 flex flex-col justify-between overflow-hidden shadow-sm">
           {/* Top Header / Role Tag */}
-          <div>
-            <div className="flex items-center justify-between px-2 py-2 mb-2 border-b border-white/60">
-              <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100" />
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+          <div className="flex flex-col flex-1 min-h-0">
+            <div className="flex items-center justify-between px-2 py-2 mb-2 border-b border-white/50 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100/80 shrink-0" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 truncate">
                   {currentRole} Console
                 </span>
               </div>
               <button
                 onClick={onClose}
-                className="lg:hidden p-1 rounded-lg hover:bg-white/80 text-slate-500"
+                className="lg:hidden p-1.5 rounded-lg hover:bg-white/60 text-slate-500 shrink-0"
                 type="button"
+                aria-label="Close Sidebar"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Navigation Menu List */}
-            <nav className="space-y-1 overflow-y-auto max-h-[calc(100vh-210px)] pr-1 custom-scrollbar">
+            <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto pr-1 custom-scrollbar">
               {menuItems.map((item) => {
                 const Icon = item.icon;
                 const isExactActive = pathname === item.href;
@@ -191,7 +192,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
                     className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group ${
                       isExactActive
                         ? 'glass-pill-active text-slate-900 font-semibold shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/45'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -199,7 +200,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
                         className={`w-4 h-4 flex-shrink-0 transition-colors ${
                           isExactActive
                             ? 'text-indigo-600'
-                            : 'text-slate-400 group-hover:text-slate-700'
+                            : 'text-slate-500 group-hover:text-slate-700'
                         }`}
                       />
                       <span className="truncate">{item.title}</span>
@@ -207,10 +208,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
 
                     {item.badge && (
                       <span
-                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                           isExactActive
-                            ? 'bg-indigo-100 text-indigo-700'
-                            : 'bg-white/80 text-slate-500 border border-white/90'
+                            ? 'bg-indigo-100/90 text-indigo-700'
+                            : 'bg-white/60 text-slate-500 border border-white/70'
                         }`}
                       >
                         {item.badge}
@@ -223,13 +224,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
           </div>
 
           {/* Bottom Security / System Status Footnote */}
-          <div className="pt-3 border-t border-white/60">
-            <div className="p-2.5 rounded-xl bg-white/50 border border-white/70">
+          <div className="pt-3 border-t border-white/50 shrink-0">
+            <div className="p-2.5 rounded-xl bg-white/40 border border-white/60">
               <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-700">
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Single-School Edition</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                <span className="truncate">Single-School Edition</span>
               </div>
-              <p className="text-[10px] text-slate-500 mt-0.5">
+              <p className="text-[10px] text-slate-500 mt-0.5 truncate">
                 Session 2026–27 • v1.0.4 Live
               </p>
             </div>

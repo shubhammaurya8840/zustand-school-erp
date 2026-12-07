@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => loadData()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
               type="button"
               title="Refresh live data"
             >
@@ -190,7 +190,7 @@ export default function AdminDashboardPage() {
             </button>
             <button
               onClick={() => setModal('collect-fee')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
               type="button"
             >
               <Receipt className="w-3.5 h-3.5 text-emerald-600" />
@@ -198,14 +198,14 @@ export default function AdminDashboardPage() {
             </button>
             <Link
               href="/admin/attendance"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <CalendarCheck2 className="w-3.5 h-3.5 text-sky-600" />
               <span>Attendance</span>
             </Link>
             <button
               onClick={() => setModal('issue-book')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
               type="button"
             >
               <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
@@ -213,7 +213,7 @@ export default function AdminDashboardPage() {
             </button>
             <button
               onClick={() => setModal('send-notice')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
               type="button"
             >
               <Send className="w-3.5 h-3.5 text-amber-600" />

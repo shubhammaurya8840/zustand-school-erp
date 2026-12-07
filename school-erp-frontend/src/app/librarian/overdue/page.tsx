@@ -46,7 +46,7 @@ export default function LibrarianOverduePage() {
         actions={
           <button
             onClick={() => loadOverdue()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>

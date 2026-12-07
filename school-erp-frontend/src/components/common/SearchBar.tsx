@@ -38,7 +38,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         value={query}
         onChange={handleChange}
         placeholder={placeholder}
-        className="w-full pl-9 pr-9 py-2 bg-white/70 hover:bg-white/90 focus:bg-white/95 backdrop-blur-md border border-white/90 focus:border-indigo-300 rounded-xl text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 shadow-2xs transition-all"
+        className="w-full pl-9 pr-9 py-2 bg-white/55 hover:bg-white/75 focus:bg-white/85 backdrop-blur-md border border-white/75 focus:border-indigo-300 rounded-xl text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 shadow-2xs transition-all"
       />
 
       {query ? (

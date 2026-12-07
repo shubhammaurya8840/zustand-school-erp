@@ -152,7 +152,7 @@ export default function LibrarianBooksPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/librarian/categories"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <Layers className="w-3.5 h-3.5 text-indigo-600" />
               <span>Manage Categories</span>
@@ -356,8 +356,8 @@ export default function LibrarianBooksPage() {
 
       {/* Edit Book Modal */}
       {editingBook && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="bg-white/95 rounded-2xl p-6 w-full max-w-md shadow-2xl border border-white space-y-4">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-xs overflow-y-auto">
+          <div className="bg-white/82 backdrop-blur-2xl rounded-2xl p-4 sm:p-6 my-auto max-h-[90dvh] overflow-y-auto w-full max-w-md shadow-2xl border border-white space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-indigo-600" />
@@ -410,7 +410,7 @@ export default function LibrarianBooksPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 mb-1">
                     Total Copies *

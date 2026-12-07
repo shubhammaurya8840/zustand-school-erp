@@ -89,7 +89,7 @@ export default function AccountantReceiptsPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => loadReceipts()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -243,8 +243,8 @@ export default function AccountantReceiptsPage() {
 
       {/* Printable Receipt Modal */}
       {selectedReceipt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm">
-          <GlassCard padding="lg" className="max-w-md w-full bg-white/95 shadow-2xl border-white/90">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/30 backdrop-blur-sm overflow-y-auto">
+          <GlassCard padding="lg" className="max-w-md w-full my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl shadow-2xl border-white/80">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div>
                 <h4 className="text-base font-black text-slate-800">Official Fee Receipt</h4>
@@ -310,8 +310,8 @@ export default function AccountantReceiptsPage() {
 
       {/* Reversal Confirmation Modal */}
       {reversalModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm">
-          <GlassCard padding="lg" className="max-w-md w-full bg-white/95 shadow-2xl border-white/90">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/30 backdrop-blur-sm overflow-y-auto">
+          <GlassCard padding="lg" className="max-w-md w-full my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl shadow-2xl border-white/80">
             <h4 className="text-sm font-black text-rose-700 mb-1">Reverse Payment Receipt</h4>
             <p className="text-xs text-slate-500 mb-4">
               You are about to reverse receipt <span className="font-bold text-slate-800">{reversalModal.receiptNo}</span> for ₹{Number(reversalModal.amount).toLocaleString('en-IN')}.

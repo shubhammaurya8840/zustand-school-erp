@@ -401,7 +401,7 @@ export const AttendanceManager: React.FC<AttendanceManagerProps> = ({ currentRol
             <button
               onClick={() => fetchRoster()}
               disabled={loadingRoster}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all disabled:opacity-50"
               type="button"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingRoster ? 'animate-spin' : ''}`} />

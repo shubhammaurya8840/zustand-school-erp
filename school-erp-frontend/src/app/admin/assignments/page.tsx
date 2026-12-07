@@ -518,7 +518,7 @@ export default function AdminTeacherAssignmentsPage() {
 
                 {allocationMode === 'single' ? (
                   <>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-bold text-slate-800 mb-1">Class *</label>
                         <select
@@ -625,7 +625,7 @@ export default function AdminTeacherAssignmentsPage() {
                       <label className="block text-xs font-bold text-slate-800 mb-1.5">
                         Select Subjects * ({selectedSubjectIds.length} selected)
                       </label>
-                      <div className="max-h-36 overflow-y-auto p-3 rounded-2xl bg-white border border-slate-300 grid grid-cols-2 gap-2">
+                      <div className="max-h-36 overflow-y-auto p-3 rounded-2xl bg-white/85 border border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {subjects.map((sub) => {
                           const isSelected = selectedSubjectIds.includes(sub.id);
                           return (
@@ -679,8 +679,8 @@ export default function AdminTeacherAssignmentsPage() {
 
         {/* Edit Allocation Modal */}
         {editingAssignment && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-            <GlassCard className="max-w-md w-full p-6 space-y-4">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
+            <GlassCard className="max-w-md w-full my-auto max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4 bg-white/82 backdrop-blur-2xl">
               <div className="flex items-center justify-between pb-3 border-b border-navy/10">
                 <div className="flex items-center gap-2">
                   <Edit3 className="w-5 h-5 text-indigo-600" />
@@ -713,7 +713,7 @@ export default function AdminTeacherAssignmentsPage() {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-800 mb-1">Class *</label>
                     <select

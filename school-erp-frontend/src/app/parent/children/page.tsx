@@ -93,7 +93,7 @@ export default function ParentChildrenPage() {
                   </div>
 
                   {/* Summary Metric Badges */}
-                  <div className="grid grid-cols-3 gap-3 text-center mb-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center mb-4">
                     <div className="p-3 rounded-2xl bg-white/50 border border-white/80">
                       <span className="text-[10px] font-semibold text-navy/50 block">Roll No</span>
                       <span className="text-sm font-bold text-navy font-mono">

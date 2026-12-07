@@ -17,7 +17,7 @@ export const AttendanceGauge: React.FC<AttendanceGaugeProps> = ({
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   return (
-    <div className="bg-white/70 backdrop-blur-md rounded-2xl p-5 border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col justify-between h-full">
+    <div className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-full min-w-0">
       <h3 className="text-sm font-bold text-slate-800 tracking-tight mb-2">
         Attendance
       </h3>

@@ -100,7 +100,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   const activeRole: UserRole = authState.verifiedRole;
 
   return (
-    <div className="min-h-screen liquid-canvas flex flex-col text-slate-800">
+    <div className="min-h-screen liquid-canvas flex flex-col text-slate-800 overflow-x-clip">
       {/* Top Header */}
       <SchoolHeader
         currentRole={activeRole}
@@ -115,7 +115,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           onClose={() => setSidebarOpen(false)}
         />
 
-        <main className="flex-1 min-w-0 p-3 sm:p-6 lg:p-8">
+        <main className="flex-1 min-w-0 w-full p-3 sm:p-5 lg:p-7 xl:p-8">
           {children}
         </main>
       </div>

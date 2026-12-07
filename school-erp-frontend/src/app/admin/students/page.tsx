@@ -316,7 +316,7 @@ export default function AdminStudentsPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => loadStudents()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -492,7 +492,7 @@ export default function AdminStudentsPage() {
       {/* Interactive Student Details & Edit Drawer / Modal */}
       {selectedStudentId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/40 backdrop-blur-sm overflow-y-auto">
-          <div className="relative w-full max-w-3xl my-auto bg-white/95 backdrop-blur-md rounded-3xl border border-white/90 shadow-2xl overflow-hidden animate-in fade-in duration-200">
+          <div className="relative w-full max-w-3xl my-auto bg-white/82 backdrop-blur-2xl rounded-3xl border border-white/75 shadow-2xl overflow-hidden animate-in fade-in duration-200">
             {/* Modal Header */}
             <div className="p-5 border-b border-slate-200/60 bg-gradient-to-r from-slate-50 to-indigo-50/40 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -723,7 +723,7 @@ export default function AdminStudentsPage() {
                         <UserCheck className="w-4 h-4 text-indigo-600" />
                         <span>Personal & Academic Info</span>
                       </h4>
-                      <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                         <div>
                           <span className="text-slate-400 text-[10px] uppercase font-bold block">Date of Birth</span>
                           <span className="font-semibold text-slate-800">

@@ -66,11 +66,11 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen liquid-canvas flex flex-col justify-between p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+    <div className="min-h-screen liquid-canvas flex flex-col justify-between p-3 sm:p-6 lg:p-8 relative overflow-hidden overflow-x-clip">
       {/* Decorative Pastel Ambient Orbs */}
-      <div className="absolute top-10 left-10 w-96 h-96 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/3 w-80 h-80 bg-pink-200/35 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-10 left-4 sm:left-10 w-60 h-60 sm:w-96 sm:h-96 bg-purple-200/35 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-4 sm:right-10 w-60 h-60 sm:w-96 sm:h-96 bg-sky-200/35 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/3 w-56 h-56 sm:w-80 sm:h-80 bg-pink-200/30 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header */}
       <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between">
@@ -135,7 +135,7 @@ function LoginForm() {
                   placeholder="e.g. ADM-2026-1014, TCH-2026-042, or admin"
                   autoComplete="username"
                   suppressHydrationWarning
-                  className="w-full pl-10 pr-4 py-2.5 bg-white/70 focus:bg-white/95 border border-white/90 focus:border-indigo-400 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 shadow-2xs transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white/60 focus:bg-white/85 border border-white/75 focus:border-indigo-400 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 shadow-2xs transition-all"
                 />
               </div>
             </div>
@@ -165,7 +165,7 @@ function LoginForm() {
                   placeholder="Password (Default: DOB DDMMYYYY)"
                   autoComplete="current-password"
                   suppressHydrationWarning
-                  className="w-full pl-10 pr-10 py-2.5 bg-white/70 focus:bg-white/95 border border-white/90 focus:border-indigo-400 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 shadow-2xs transition-all font-mono"
+                  className="w-full pl-10 pr-10 py-2.5 bg-white/60 focus:bg-white/85 border border-white/75 focus:border-indigo-400 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 shadow-2xs transition-all font-mono"
                 />
                 <button
                   type="button"
@@ -223,7 +223,7 @@ function LoginForm() {
             <p className="text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-wider text-center">
               Quick Role Login (Click to Fill)
             </p>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {DEMO_ROLES.map((r) => (
                 <button
                   key={r.label}
@@ -233,7 +233,7 @@ function LoginForm() {
                     setPassword(r.pass);
                     setErrorMessage(null);
                   }}
-                  className="px-2 py-1.5 text-[11px] font-semibold bg-white/70 hover:bg-white text-slate-700 border border-slate-200/80 rounded-lg shadow-2xs hover:border-indigo-400 hover:text-indigo-600 transition-all text-center"
+                  className="px-2 py-1.5 text-[11px] font-semibold bg-white/60 hover:bg-white/85 text-slate-700 border border-white/75 rounded-lg shadow-2xs hover:border-indigo-400 hover:text-indigo-600 transition-all text-center"
                 >
                   {r.label}
                 </button>
@@ -251,8 +251,8 @@ function LoginForm() {
 
       {/* Forgot Password Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm">
-          <GlassCard className="max-w-md w-full p-6 shadow-2xl border-white/90 bg-white/95">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/25 backdrop-blur-sm overflow-y-auto">
+          <GlassCard className="max-w-md w-full my-auto max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-white/80 bg-white/82 backdrop-blur-2xl">
             <h3 className="text-lg font-bold text-slate-800 mb-2">Reset Password</h3>
             <p className="text-xs text-slate-500 mb-4">
               Enter your registered institutional email to receive a password reset token.

@@ -294,12 +294,12 @@ export default function AdminExamsPage() {
         {/* Create Exam Period Modal */}
         <AnimatePresence>
           {isAddExamOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/20 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-navy/20 backdrop-blur-sm overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-md bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-white/60 space-y-4"
+                className="w-full max-w-md my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/60 space-y-4"
               >
                 <div className="flex items-center justify-between border-b border-navy/10 pb-3">
                   <div className="flex items-center gap-2">
@@ -354,7 +354,7 @@ export default function AdminExamsPage() {
                     </select>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-navy/70 font-medium mb-1">Start Date *</label>
                       <input
@@ -402,12 +402,12 @@ export default function AdminExamsPage() {
         {/* Schedule Subject Paper Modal */}
         <AnimatePresence>
           {isScheduleOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/20 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-navy/20 backdrop-blur-sm overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-md bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-white/60 space-y-4"
+                className="w-full max-w-md my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/60 space-y-4"
               >
                 <div className="flex items-center justify-between border-b border-navy/10 pb-3">
                   <div className="flex items-center gap-2">
@@ -465,7 +465,7 @@ export default function AdminExamsPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-navy/70 font-medium mb-1">Start Time *</label>
                       <input
@@ -488,7 +488,7 @@ export default function AdminExamsPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-navy/70 font-medium mb-1">Max Marks *</label>
                       <input

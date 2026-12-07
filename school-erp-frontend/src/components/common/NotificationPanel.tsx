@@ -68,7 +68,7 @@ export const NotificationPanel: React.FC = () => {
     <div className="relative" ref={panelRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative w-9 h-9 rounded-xl bg-white/70 hover:bg-white/95 border border-white/80 shadow-2xs flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all focus:outline-none"
+        className="relative w-9 h-9 rounded-xl bg-white/55 hover:bg-white/80 border border-white/70 shadow-2xs flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all focus:outline-none"
         title="Notifications"
         type="button"
       >
@@ -81,8 +81,8 @@ export const NotificationPanel: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 z-50 animate-in fade-in zoom-in-95 duration-200">
-          <GlassCard padding="none" className="overflow-hidden shadow-xl border border-white/95">
+        <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-96 max-w-md z-50 animate-in fade-in zoom-in-95 duration-200">
+          <GlassCard padding="none" className="overflow-hidden shadow-xl border border-white/80 bg-white/82 backdrop-blur-2xl">
             <div className="px-4 py-3 bg-white/70 border-b border-slate-100/80 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-800">Notifications</span>

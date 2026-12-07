@@ -220,7 +220,7 @@ export default function AdminSettingsPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-navy/70 font-medium mb-1">State</label>
                       <input

@@ -290,7 +290,7 @@ export const LibraryWorkspace: React.FC<LibraryWorkspaceProps> = ({ currentRole 
             <button
               onClick={() => handleOpenIssueModal()}
               type="button"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-600" />
               <span>Issue Book</span>
@@ -622,12 +622,12 @@ export const LibraryWorkspace: React.FC<LibraryWorkspaceProps> = ({ currentRole 
       {/* Add Book Modal */}
       <AnimatePresence>
         {isAddModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/35 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white/95 rounded-3xl p-6 w-full max-w-lg shadow-2xl border border-white/80"
+              className="bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 w-full max-w-lg my-auto max-h-[90dvh] overflow-y-auto shadow-2xl border border-white/80"
             >
               <div className="flex items-center justify-between pb-4 border-b border-navy/10">
                 <div className="flex items-center gap-2">
@@ -739,12 +739,12 @@ export const LibraryWorkspace: React.FC<LibraryWorkspaceProps> = ({ currentRole 
       {/* Edit Book Modal */}
       <AnimatePresence>
         {editingBook && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/35 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white/95 rounded-3xl p-6 w-full max-w-lg shadow-2xl border border-white/80"
+              className="bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 w-full max-w-lg my-auto max-h-[90dvh] overflow-y-auto shadow-2xl border border-white/80"
             >
               <div className="flex items-center justify-between pb-4 border-b border-navy/10">
                 <div className="flex items-center gap-2">
@@ -840,12 +840,12 @@ export const LibraryWorkspace: React.FC<LibraryWorkspaceProps> = ({ currentRole 
       {/* Issue Book Modal */}
       <AnimatePresence>
         {isIssueModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/35 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white/95 rounded-3xl p-6 w-full max-w-lg shadow-2xl border border-white/80"
+              className="bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 w-full max-w-lg my-auto max-h-[90dvh] overflow-y-auto shadow-2xl border border-white/80"
             >
               <div className="flex items-center justify-between pb-4 border-b border-navy/10">
                 <div className="flex items-center gap-2">

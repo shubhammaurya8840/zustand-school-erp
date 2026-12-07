@@ -144,12 +144,12 @@ export default function ParentReceiptsPage() {
         {/* Printable Receipt Modal */}
         <AnimatePresence>
           {selectedReceipt && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/20 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-navy/20 backdrop-blur-sm overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-lg bg-white/95 backdrop-blur-2xl rounded-3xl p-6 shadow-2xl border border-white/80 space-y-4"
+                className="w-full max-w-lg my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/80 space-y-4"
               >
                 <div className="flex items-start justify-between border-b border-navy/10 pb-4">
                   <div>
@@ -176,7 +176,7 @@ export default function ParentReceiptsPage() {
                 </div>
 
                 <div className="space-y-3 text-xs text-navy/80">
-                  <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-navy/5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-2xl bg-navy/5">
                     <div>
                       <span className="text-navy/50 block text-[11px]">Student Name:</span>
                       <span className="font-bold text-navy">

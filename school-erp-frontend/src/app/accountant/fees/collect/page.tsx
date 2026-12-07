@@ -216,7 +216,7 @@ function CollectFeeContent() {
       {/* Generated Receipt Preview */}
       <div>
         {receiptData ? (
-          <GlassCard padding="lg" className="border-emerald-200 bg-white/90 shadow-xl print:m-0">
+          <GlassCard padding="lg" className="border-emerald-200 bg-white/75 backdrop-blur-xl shadow-xl print:m-0">
             <div className="text-center pb-4 border-b border-slate-200">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 mb-2">
                 <CheckCircle2 className="w-6 h-6" />
@@ -301,7 +301,7 @@ export default function AccountantCollectFeePage() {
         actions={
           <Link
             href="/accountant/fees/receipts"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white/95 text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
           >
             <span>Receipts Ledger</span>
           </Link>

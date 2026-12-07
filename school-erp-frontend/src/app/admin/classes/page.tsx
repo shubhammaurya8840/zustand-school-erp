@@ -288,12 +288,12 @@ export default function AdminClassesPage() {
         {/* Add Class Modal */}
         <AnimatePresence>
           {isAddClassModalOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/20 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-navy/20 backdrop-blur-sm overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-md bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-white/60 space-y-4"
+                className="w-full max-w-md my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/60 space-y-4"
               >
                 <div className="flex items-center justify-between border-b border-navy/10 pb-3">
                   <div className="flex items-center gap-2">
@@ -354,7 +354,7 @@ export default function AdminClassesPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-navy/10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-navy/10">
                     <div>
                       <label className="block text-navy/70 font-medium mb-1">
                         Initial Section <span className="text-[10px] text-slate-400 font-normal">(Optional)</span>
@@ -408,12 +408,12 @@ export default function AdminClassesPage() {
         {/* Add Section Modal */}
         <AnimatePresence>
           {isAddSectionModalOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/20 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-navy/20 backdrop-blur-sm overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-sm bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-white/60 space-y-4"
+                className="w-full max-w-sm my-auto max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/60 space-y-4"
               >
                 <div className="flex items-center justify-between border-b border-navy/10 pb-3">
                   <div className="flex items-center gap-2">
@@ -476,12 +476,12 @@ export default function AdminClassesPage() {
         {/* Duplicate Record Alert Popup */}
         <AnimatePresence>
           {duplicateAlert && (
-            <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+            <div className="fixed inset-0 z-60 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-rose-200 text-center space-y-4"
+                className="w-full max-w-md my-auto max-h-[90dvh] overflow-y-auto bg-white/88 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-rose-200 text-center space-y-4"
               >
                 <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
                   <AlertCircle className="w-6 h-6" />

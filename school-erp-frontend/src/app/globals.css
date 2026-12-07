@@ -33,6 +33,12 @@
   background-color: #1e293b !important;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   color: #1e293b;
   min-height: 100vh;
@@ -47,33 +53,33 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -10;
-  background: linear-gradient(135deg, #e4e9fd 0%, #f7e6f0 45%, #e1f1fd 100%);
+  background: linear-gradient(135deg, rgba(228, 233, 253, 0.72) 0%, rgba(247, 230, 240, 0.72) 45%, rgba(225, 241, 253, 0.72) 100%);
   pointer-events: none;
   transform: translateZ(0);
 }
 
-/* Liquid Glass Utilities */
+/* Liquid Glass Utilities (Refined lighter translucency & crisp frost) */
 .liquid-canvas {
-  background: radial-gradient(circle at 10% 20%, rgba(224, 231, 255, 0.7) 0%, transparent 40%),
-              radial-gradient(circle at 90% 10%, rgba(252, 231, 243, 0.7) 0%, transparent 40%),
-              radial-gradient(circle at 50% 80%, rgba(224, 242, 254, 0.7) 0%, transparent 50%),
-              linear-gradient(135deg, #e9edfc 0%, #faeef5 50%, #e7f4fd 100%);
+  background: radial-gradient(circle at 10% 20%, rgba(224, 231, 255, 0.48) 0%, transparent 45%),
+              radial-gradient(circle at 90% 10%, rgba(252, 231, 243, 0.48) 0%, transparent 45%),
+              radial-gradient(circle at 50% 80%, rgba(224, 242, 254, 0.48) 0%, transparent 55%),
+              linear-gradient(135deg, rgba(233, 237, 252, 0.78) 0%, rgba(250, 238, 245, 0.78) 50%, rgba(231, 244, 253, 0.78) 100%);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
   box-shadow: 0 4px 20px 0 rgba(31, 38, 135, 0.04);
   transform: translateZ(0);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 4px 16px -2px rgba(100, 116, 139, 0.05);
   transform: translateZ(0);
 }
@@ -83,17 +89,17 @@ body::before {
 }
 
 .glass-card-hover:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 10px 24px -4px rgba(100, 116, 139, 0.08);
   transform: translateY(-1px);
 }
 
 .glass-pill-active {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 4px 16px -2px rgba(100, 116, 139, 0.08);
 }
 

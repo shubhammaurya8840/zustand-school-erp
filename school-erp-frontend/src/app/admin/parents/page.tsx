@@ -485,8 +485,8 @@ export default function AdminParentsPage() {
 
       {/* --- MODAL 1: VIEW FAMILY & LINKED CHILDREN --- */}
       {isViewModalOpen && selectedParent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-white/80 max-h-[90vh] overflow-y-auto space-y-5 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white/82 backdrop-blur-2xl rounded-2xl max-w-2xl w-full my-auto p-4 sm:p-6 shadow-2xl border border-white/80 max-h-[90dvh] overflow-y-auto space-y-5 animate-in fade-in duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
@@ -682,8 +682,8 @@ export default function AdminParentsPage() {
 
       {/* --- MODAL 2: EDIT PARENT DETAILS --- */}
       {isEditModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-white/80 max-h-[90vh] overflow-y-auto space-y-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white/82 backdrop-blur-2xl rounded-2xl max-w-xl w-full my-auto p-4 sm:p-6 shadow-2xl border border-white/80 max-h-[90dvh] overflow-y-auto space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-amber-600" />
@@ -840,8 +840,8 @@ export default function AdminParentsPage() {
 
       {/* --- MODAL 3: REGISTER NEW PARENT --- */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-white/80 max-h-[90vh] overflow-y-auto space-y-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white/82 backdrop-blur-2xl rounded-2xl max-w-xl w-full my-auto p-4 sm:p-6 shadow-2xl border border-white/80 max-h-[90dvh] overflow-y-auto space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <Plus className="w-4 h-4 text-emerald-600" />
@@ -861,7 +861,7 @@ export default function AdminParentsPage() {
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>Parent Portal Credentials Successfully Generated!</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-xs bg-white/80 p-3 rounded-lg border border-emerald-100 font-mono">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-white/80 p-3 rounded-lg border border-emerald-100 font-mono">
                   <div>
                     <span className="text-[10px] text-slate-500 uppercase block font-sans font-bold">Username:</span>
                     <strong className="text-indigo-900">{createdCredentials.username}</strong>

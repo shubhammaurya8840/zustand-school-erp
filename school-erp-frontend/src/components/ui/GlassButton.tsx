@@ -18,7 +18,7 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
 }) => {
   const variantStyles = {
     primary: 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm',
-    secondary: 'bg-white/80 text-slate-800 hover:bg-white border border-slate-200/80 shadow-2xs',
+    secondary: 'bg-white/60 text-slate-800 hover:bg-white/85 border border-white/75 shadow-2xs',
     ghost: 'bg-transparent text-slate-800 hover:bg-white/50',
     danger: 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200',
   };

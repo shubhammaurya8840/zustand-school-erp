@@ -224,8 +224,8 @@ export default function TeacherHomeworkPage() {
 
         {/* Modal: Create Homework */}
         {isAddOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/40 backdrop-blur-sm animate-in fade-in duration-200">
-            <GlassCard className="max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-navy/40 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
+            <GlassCard className="max-w-xl w-full my-auto p-4 sm:p-6 space-y-4 max-h-[90dvh] overflow-y-auto bg-white/82 backdrop-blur-2xl">
               <div className="flex items-center justify-between pb-3 border-b border-navy/10">
                 <h3 className="text-lg font-bold text-navy flex items-center gap-2">
                   <FileText className="w-5 h-5 text-navy/70" />
@@ -257,7 +257,7 @@ export default function TeacherHomeworkPage() {
                 {/* Target Type Selector */}
                 <div>
                   <label className="block text-xs font-bold text-navy mb-1.5">Assignment Scope Mode</label>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setTargetType('CLASS_SECTION')}
@@ -349,7 +349,7 @@ export default function TeacherHomeworkPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-navy mb-1">Due Date</label>
                     <input

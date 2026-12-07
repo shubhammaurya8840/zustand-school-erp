@@ -35,30 +35,30 @@ export function DataTable<T extends { id?: string | number }>({
   return (
     <GlassCard padding="none" className={`overflow-hidden ${className}`}>
       {(title || actions) && (
-        <div className="p-4 sm:px-5 sm:py-4 border-b border-white/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
+        <div className="p-3.5 sm:px-5 sm:py-4 border-b border-white/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="min-w-0">
             {title && (
-              <h3 className="text-sm font-bold text-slate-800 tracking-tight">
+              <h3 className="text-sm font-bold text-slate-800 tracking-tight truncate">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+              <p className="text-xs text-slate-500 mt-0.5 truncate">{subtitle}</p>
             )}
           </div>
-          {actions && <div className="flex items-center gap-2">{actions}</div>}
+          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
 
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-slate-100/80 bg-white/40 text-slate-500 font-semibold tracking-wider uppercase text-[10px]">
+            <tr className="border-b border-slate-100/70 bg-white/35 text-slate-500 font-semibold tracking-wider uppercase text-[10px]">
               {columns.map((col, idx) => (
                 <th
                   key={col.key || idx}
                   style={col.width ? { width: col.width } : undefined}
-                  className="px-4 py-3 first:pl-5 last:pr-5"
+                  className="px-3 sm:px-4 py-2.5 sm:py-3 first:pl-4 sm:first:pl-5 last:pr-4 sm:last:pr-5 whitespace-nowrap"
                 >
                   {col.header}
                 </th>
@@ -88,12 +88,12 @@ export function DataTable<T extends { id?: string | number }>({
               data.map((item, rowIdx) => (
                 <tr
                   key={item.id ?? rowIdx}
-                  className="hover:bg-white/60 transition-colors group text-slate-700"
+                  className="hover:bg-white/45 transition-colors group text-slate-700"
                 >
                   {columns.map((col, colIdx) => (
                     <td
                       key={col.key || colIdx}
-                      className="px-4 py-3 first:pl-5 last:pr-5 whitespace-nowrap"
+                      className="px-3 sm:px-4 py-2.5 sm:py-3 first:pl-4 sm:first:pl-5 last:pr-4 sm:last:pr-5 whitespace-nowrap"
                     >
                       {col.render
                         ? col.render(item, rowIdx)

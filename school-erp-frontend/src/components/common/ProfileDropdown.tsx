@@ -83,7 +83,7 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({ currentRole })
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-2xl bg-white/60 hover:bg-white/90 border border-white/80 shadow-2xs transition-all focus:outline-none"
+        className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-2xl bg-white/55 hover:bg-white/80 border border-white/70 shadow-2xs transition-all focus:outline-none"
         type="button"
       >
         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-xs ring-2 ring-white/90 shadow-2xs">
@@ -101,8 +101,8 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({ currentRole })
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 z-50 animate-in fade-in zoom-in-95 duration-100">
-          <GlassCard className="p-3 shadow-xl border border-white/90 bg-white/95">
+        <div className="absolute right-0 mt-2 w-[min(calc(100vw-1.5rem),16rem)] z-50 animate-in fade-in zoom-in-95 duration-100">
+          <GlassCard className="p-3 shadow-xl border border-white/80 bg-white/82 backdrop-blur-2xl">
             {/* User Header */}
             <div className="pb-3 mb-2 border-b border-slate-100">
               <div className="font-bold text-slate-800 text-xs sm:text-sm">{displayName}</div>
