@@ -13,6 +13,15 @@ interface SchoolHeaderProps {
   onToggleSidebar?: () => void;
 }
 
+const ROLE_SEARCH_PLACEHOLDER: Record<UserRole, string> = {
+  admin: 'Search students, teachers, grades, fees...',
+  accountant: 'Search students, receipts, dues, staff...',
+  teacher: 'Search students, classes, homework, marks...',
+  librarian: 'Search books, ISBN, barcode, members...',
+  parent: 'Search child attendance, homework, fees...',
+  student: 'Search subjects, homework, timetable, notices...',
+};
+
 export const SchoolHeader: React.FC<SchoolHeaderProps> = ({
   currentRole,
   onToggleSidebar,
@@ -33,13 +42,13 @@ export const SchoolHeader: React.FC<SchoolHeaderProps> = ({
             <Menu className="w-4 h-4" />
           </button>
 
-          <SchoolLogo size="md" showTagline={true} />
+          <SchoolLogo size="md" showTagline={true} href={`/${currentRole}/dashboard`} />
         </div>
 
         {/* Center Section: Academic Session Badge & Search Bar */}
         <div className="hidden md:flex items-center gap-3 flex-1 max-w-md mx-4">
           <div className="relative flex-1">
-            <SearchBar placeholder="Search students, teachers, grades, fees..." />
+            <SearchBar placeholder={ROLE_SEARCH_PLACEHOLDER[currentRole] || 'Search records...'} />
           </div>
 
           {/* Academic Session Selector */}

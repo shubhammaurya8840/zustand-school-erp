@@ -105,8 +105,10 @@ class ApiClient {
 
       if (!response.ok) {
         const errorMsg =
-          json.message ||
-          (Array.isArray(json.errors) ? json.errors.join(', ') : 'Server request failed');
+          json.message === 'Validation failed' && Array.isArray(json.errors) && json.errors.length > 0
+            ? json.errors.join(', ')
+            : json.message ||
+              (Array.isArray(json.errors) ? json.errors.join(', ') : 'Server request failed');
         throw new ApiError(errorMsg, response.status, json.errors);
       }
 

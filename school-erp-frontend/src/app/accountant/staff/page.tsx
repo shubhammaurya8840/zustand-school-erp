@@ -251,7 +251,7 @@ export default function AccountantStaffPage() {
 
             <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
               <Filter className="w-4 h-4 text-navy/40 shrink-0" />
-              {['ALL', 'TEACHER', 'ACCOUNTANT', 'LIBRARIAN', 'ADMIN'].map((r) => (
+              {['ALL', 'TEACHER', 'ACCOUNTANT', 'LIBRARIAN', 'SCHOOL_ADMIN'].map((r) => (
                 <button
                   key={r}
                   onClick={() => setSelectedRole(r)}
@@ -261,7 +261,11 @@ export default function AccountantStaffPage() {
                       : 'bg-white/60 text-navy/70 hover:bg-white border border-white/80'
                   }`}
                 >
-                  {r === 'ALL' ? 'All Roles' : r.charAt(0) + r.slice(1).toLowerCase()}
+                  {r === 'ALL'
+                    ? 'All Roles'
+                    : r === 'SCHOOL_ADMIN'
+                    ? 'Admin'
+                    : r.charAt(0) + r.slice(1).toLowerCase()}
                 </button>
               ))}
             </div>
@@ -320,7 +324,7 @@ export default function AccountantStaffPage() {
                         <td className="py-3 px-4">
                           <span
                             className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              st.role === 'ADMIN'
+                              st.role === 'SCHOOL_ADMIN'
                                 ? 'bg-purple-100 text-purple-700'
                                 : st.role === 'TEACHER'
                                 ? 'bg-blue-100 text-blue-700'
@@ -439,7 +443,7 @@ export default function AccountantStaffPage() {
                         <option value="TEACHER">Teacher</option>
                         <option value="ACCOUNTANT">Accountant</option>
                         <option value="LIBRARIAN">Librarian</option>
-                        <option value="ADMIN">School Administrator</option>
+                        <option value="SCHOOL_ADMIN">School Administrator</option>
                       </select>
                     </div>
                   </div>
@@ -693,7 +697,7 @@ export default function AccountantStaffPage() {
                         <option value="TEACHER">Teacher</option>
                         <option value="ACCOUNTANT">Accountant</option>
                         <option value="LIBRARIAN">Librarian</option>
-                        <option value="ADMIN">School Administrator</option>
+                        <option value="SCHOOL_ADMIN">School Administrator</option>
                       </select>
                     </div>
                     <div>

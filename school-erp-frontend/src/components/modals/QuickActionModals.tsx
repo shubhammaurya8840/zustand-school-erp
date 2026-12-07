@@ -8,6 +8,7 @@ import { feeService } from '@/services/fee.service';
 import { libraryService } from '@/services/library.service';
 import { noticeService } from '@/services/notice.service';
 import { masterDataService, ClassModel, ParentModel } from '@/services/master-data.service';
+import { sanitizePersonNameInput, validatePersonName } from '@/lib/validation';
 
 interface QuickActionModalsProps {
   activeModal: 'add-student' | 'collect-fee' | 'issue-book' | 'send-notice' | null;
@@ -166,11 +167,18 @@ export function QuickActionModals({ activeModal, onClose, onSuccess }: QuickActi
     setErrorMessage(null);
 
     try {
+      const firstNameErr = validatePersonName(studentForm.firstName, 'First Name');
+      if (firstNameErr) throw new Error(firstNameErr);
+      const lastNameErr = validatePersonName(studentForm.lastName, 'Last Name');
+      if (lastNameErr) throw new Error(lastNameErr);
+
       let finalParentId = studentForm.parentId;
 
       // If user selected "new parent", create the parent record first
       if (studentForm.parentId === 'new' || !studentForm.parentId) {
-        if (!studentForm.parentName || !studentForm.parentPhone) {
+        const parentNameErr = validatePersonName(studentForm.parentName, 'Parent Name');
+        if (parentNameErr) throw new Error(parentNameErr);
+        if (!studentForm.parentPhone) {
           throw new Error('Please enter parent name and primary phone number.');
         }
         const createdParent = await masterDataService.createParent({
@@ -345,7 +353,15 @@ export function QuickActionModals({ activeModal, onClose, onSuccess }: QuickActi
                   required
                   placeholder="e.g. Aarav"
                   value={studentForm.firstName}
-                  onChange={(e) => setStudentForm({ ...studentForm, firstName: e.target.value })}
+                  onChange={(e) => {
+                    const { cleaned, rejectedNumbers } = sanitizePersonNameInput(e.target.value);
+                    setStudentForm({ ...studentForm, firstName: cleaned });
+                    if (rejectedNumbers) {
+                      setErrorMessage('Numbers are not allowed in First Name. Please enter letters only.');
+                    } else if (errorMessage?.includes('First Name')) {
+                      setErrorMessage(null);
+                    }
+                  }}
                   className="w-full px-3 py-2 text-sm bg-white/70 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
                 />
               </div>
@@ -355,7 +371,15 @@ export function QuickActionModals({ activeModal, onClose, onSuccess }: QuickActi
                   required
                   placeholder="e.g. Sharma"
                   value={studentForm.lastName}
-                  onChange={(e) => setStudentForm({ ...studentForm, lastName: e.target.value })}
+                  onChange={(e) => {
+                    const { cleaned, rejectedNumbers } = sanitizePersonNameInput(e.target.value);
+                    setStudentForm({ ...studentForm, lastName: cleaned });
+                    if (rejectedNumbers) {
+                      setErrorMessage('Numbers are not allowed in Last Name. Please enter letters only.');
+                    } else if (errorMessage?.includes('Last Name')) {
+                      setErrorMessage(null);
+                    }
+                  }}
                   className="w-full px-3 py-2 text-sm bg-white/70 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
                 />
               </div>
@@ -462,7 +486,13 @@ export function QuickActionModals({ activeModal, onClose, onSuccess }: QuickActi
                       <input
                         placeholder="Father/Guardian Name *"
                         value={studentForm.parentName}
-                        onChange={(e) => setStudentForm({ ...studentForm, parentName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers } = sanitizePersonNameInput(e.target.value);
+                          setStudentForm({ ...studentForm, parentName: cleaned });
+                          if (rejectedNumbers) {
+                            setErrorMessage('Numbers are not allowed in Parent Name.');
+                          }
+                        }}
                         className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg"
                       />
                       <input

@@ -21,6 +21,7 @@ export interface LoginResponse {
 
 export const authService = {
   async login(identifier: string, password: string): Promise<LoginResponse> {
+    apiClient.clearCache();
     const data = await apiClient.post<LoginResponse>('/auth/login', {
       identifier: identifier.trim(),
       password,
@@ -54,6 +55,7 @@ export const authService = {
   },
 
   logout(): void {
+    apiClient.clearCache();
     if (typeof window !== 'undefined') {
       localStorage.removeItem('zustand_erp_token');
       localStorage.removeItem('zustand_erp_user');

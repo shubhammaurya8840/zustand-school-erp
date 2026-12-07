@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { GlassCard } from '@/components/common/GlassCard';
 import { studentService } from '@/services/student.service';
 import { masterDataService, ClassItem, SectionItem, ParentModel } from '@/services/master-data.service';
+import { sanitizePersonNameInput, validatePersonName } from '@/lib/validation';
 import {
   UserPlus,
   ArrowLeft,
@@ -64,6 +65,35 @@ export default function AdminStudentAdmissionPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{
+    firstName?: string | null;
+    lastName?: string | null;
+    fatherName?: string | null;
+    motherName?: string | null;
+  }>({});
+
+  const handleNameFieldChange = (
+    field: 'firstName' | 'lastName' | 'fatherName' | 'motherName',
+    rawValue: string,
+    setter: (val: string) => void,
+    label: string,
+  ) => {
+    const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(rawValue);
+    setter(cleaned);
+    if (rejectedNumbers) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        [field]: `Numbers are not allowed in ${label}. Please enter letters only.`,
+      }));
+    } else if (rejectedSymbols) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        [field]: `Special characters are not allowed in ${label}.`,
+      }));
+    } else {
+      setFieldErrors((prev) => ({ ...prev, [field]: null }));
+    }
+  };
 
   const [createdStudentAccount, setCreatedStudentAccount] = useState<{ username: string; temporaryPassword?: string } | null>(null);
   const [createdParentCreds, setCreatedParentCreds] = useState<{ username: string; temporaryPassword?: string } | null>(null);
@@ -136,6 +166,26 @@ export default function AdminStudentAdmissionPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const firstNameErr = validatePersonName(firstName, 'First Name');
+    const lastNameErr = validatePersonName(lastName, 'Last Name');
+    const fatherNameErr = parentMode === 'new' ? validatePersonName(newParentFatherName, "Father's Full Name") : null;
+    const motherNameErr =
+      parentMode === 'new' && newParentMotherName.trim()
+        ? validatePersonName(newParentMotherName, "Mother's Name")
+        : null;
+
+    if (firstNameErr || lastNameErr || fatherNameErr || motherNameErr) {
+      setFieldErrors({
+        firstName: firstNameErr,
+        lastName: lastNameErr,
+        fatherName: fatherNameErr,
+        motherName: motherNameErr,
+      });
+      setError(firstNameErr || lastNameErr || fatherNameErr || motherNameErr || 'Please correct the invalid name fields.');
+      return;
+    }
+
     if (!classId || !sectionId) {
       setError('Please select a valid Class and Section.');
       return;
@@ -350,9 +400,22 @@ export default function AdminStudentAdmissionPage() {
                     required
                     placeholder="e.g. Diya"
                     value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full px-3 py-2 bg-white/70 border border-white/90 rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-2xs"
+                    onChange={(e) => handleNameFieldChange('firstName', e.target.value, setFirstName, 'First Name')}
+                    onBlur={() =>
+                      setFieldErrors((prev) => ({
+                        ...prev,
+                        firstName: validatePersonName(firstName, 'First Name'),
+                      }))
+                    }
+                    className={`w-full px-3 py-2 bg-white/70 border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
+                      fieldErrors.firstName
+                        ? 'border-rose-400 focus:ring-rose-400'
+                        : 'border-white/90 focus:ring-indigo-400'
+                    }`}
                   />
+                  {fieldErrors.firstName && (
+                    <p className="mt-1 text-[10px] font-semibold text-rose-600">{fieldErrors.firstName}</p>
+                  )}
                 </div>
 
                 <div>
@@ -364,9 +427,22 @@ export default function AdminStudentAdmissionPage() {
                     required
                     placeholder="e.g. Verma"
                     value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    className="w-full px-3 py-2 bg-white/70 border border-white/90 rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-2xs"
+                    onChange={(e) => handleNameFieldChange('lastName', e.target.value, setLastName, 'Last Name')}
+                    onBlur={() =>
+                      setFieldErrors((prev) => ({
+                        ...prev,
+                        lastName: validatePersonName(lastName, 'Last Name'),
+                      }))
+                    }
+                    className={`w-full px-3 py-2 bg-white/70 border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
+                      fieldErrors.lastName
+                        ? 'border-rose-400 focus:ring-rose-400'
+                        : 'border-white/90 focus:ring-indigo-400'
+                    }`}
                   />
+                  {fieldErrors.lastName && (
+                    <p className="mt-1 text-[10px] font-semibold text-rose-600">{fieldErrors.lastName}</p>
+                  )}
                 </div>
               </div>
 
@@ -620,9 +696,18 @@ export default function AdminStudentAdmissionPage() {
                           required={parentMode === 'new'}
                           placeholder="e.g. Ramesh Kumar"
                           value={newParentFatherName}
-                          onChange={(e) => setNewParentFatherName(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-2xs"
+                          onChange={(e) =>
+                            handleNameFieldChange('fatherName', e.target.value, setNewParentFatherName, "Father's Name")
+                          }
+                          className={`w-full px-3 py-2 bg-white border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
+                            fieldErrors.fatherName
+                              ? 'border-rose-400 focus:ring-rose-400'
+                              : 'border-slate-200 focus:ring-indigo-400'
+                          }`}
                         />
+                        {fieldErrors.fatherName && (
+                          <p className="mt-1 text-[10px] font-semibold text-rose-600">{fieldErrors.fatherName}</p>
+                        )}
                       </div>
 
                       <div>
@@ -633,9 +718,18 @@ export default function AdminStudentAdmissionPage() {
                           type="text"
                           placeholder="e.g. Anita Kumar"
                           value={newParentMotherName}
-                          onChange={(e) => setNewParentMotherName(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-2xs"
+                          onChange={(e) =>
+                            handleNameFieldChange('motherName', e.target.value, setNewParentMotherName, "Mother's Name")
+                          }
+                          className={`w-full px-3 py-2 bg-white border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
+                            fieldErrors.motherName
+                              ? 'border-rose-400 focus:ring-rose-400'
+                              : 'border-slate-200 focus:ring-indigo-400'
+                          }`}
                         />
+                        {fieldErrors.motherName && (
+                          <p className="mt-1 text-[10px] font-semibold text-rose-600">{fieldErrors.motherName}</p>
+                        )}
                       </div>
                     </div>
 
@@ -764,7 +858,7 @@ export default function AdminStudentAdmissionPage() {
               {/* Submit Actions */}
               <div className="pt-3 border-t border-white/60 flex items-center justify-end gap-3">
                 <Link
-                  href="/admin/students"
+                  href={`${basePath}/students`}
                   className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/60 rounded-xl transition-colors"
                 >
                   Cancel

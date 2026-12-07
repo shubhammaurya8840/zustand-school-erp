@@ -4,6 +4,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { AuditLogsService } from '../audit-logs/audit-logs.service';
 import { CreateStudentDto, UpdateStudentDto } from './dto/create-student.dto';
 import { StudentStatus, Role } from '@prisma/client';
+import { sanitizeAndValidatePersonName } from '../../common/validators/name.validator';
 
 @Injectable()
 export class StudentsService {
@@ -155,6 +156,8 @@ export class StudentsService {
   }
 
   async create(dto: CreateStudentDto, actorUserId: string) {
+    const cleanFirstName = sanitizeAndValidatePersonName(dto.firstName, 'First Name');
+    const cleanLastName = sanitizeAndValidatePersonName(dto.lastName, 'Last Name');
     const admissionNoClean = dto.admissionNo.trim();
 
     const existingAdm = await this.prisma.student.findUnique({
@@ -203,8 +206,8 @@ export class StudentsService {
         data: {
           admissionNo: admissionNoClean,
           rollNo: dto.rollNo,
-          firstName: dto.firstName.trim(),
-          lastName: dto.lastName.trim(),
+          firstName: cleanFirstName,
+          lastName: cleanLastName,
           dob: new Date(dto.dob),
           gender: dto.gender,
           bloodGroup: dto.bloodGroup || null,
@@ -284,6 +287,12 @@ export class StudentsService {
 
     const { totalFee, discountAmount, dob, ...restData } = dto;
     const dataToUpdate: any = { ...restData };
+    if (dataToUpdate.firstName !== undefined) {
+      dataToUpdate.firstName = sanitizeAndValidatePersonName(dataToUpdate.firstName, 'First Name');
+    }
+    if (dataToUpdate.lastName !== undefined) {
+      dataToUpdate.lastName = sanitizeAndValidatePersonName(dataToUpdate.lastName, 'Last Name');
+    }
     if (dob) {
       dataToUpdate.dob = new Date(dob);
     }

@@ -7,6 +7,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { PageHeader } from '@/components/common/PageHeader';
 import { GlassCard } from '@/components/common/GlassCard';
 import { masterDataService, ParentModel } from '@/services/master-data.service';
+import { sanitizePersonNameInput, validatePersonName } from '@/lib/validation';
 import {
   Users,
   Search,
@@ -34,6 +35,7 @@ import {
 export default function AdminParentsPage() {
   const pathname = usePathname();
   const currentRole = pathname.startsWith('/accountant') ? 'accountant' : 'admin';
+  const basePath = currentRole === 'accountant' ? '/accountant' : '/admin';
 
   const [parents, setParents] = useState<ParentModel[]>([]);
   const [loading, setLoading] = useState(true);
@@ -160,6 +162,14 @@ export default function AdminParentsPage() {
   // Submit Edit
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const fatherErr = validatePersonName(formData.fatherName, "Father's Full Name");
+    const motherErr = formData.motherName?.trim()
+      ? validatePersonName(formData.motherName, "Mother's Name")
+      : null;
+    if (fatherErr || motherErr) {
+      setError(fatherErr || motherErr || 'Invalid name entered.');
+      return;
+    }
     if (duplicateMatch) {
       setError(`Cannot save: A parent with this ${duplicateMatch.email.toLowerCase() === formData.email.toLowerCase() ? 'email' : 'phone'} already exists (${duplicateMatch.fatherName}).`);
       return;
@@ -193,6 +203,14 @@ export default function AdminParentsPage() {
   // Submit Add
   const handleSaveAdd = async (e: React.FormEvent) => {
     e.preventDefault();
+    const fatherErr = validatePersonName(formData.fatherName, "Father's Full Name");
+    const motherErr = formData.motherName?.trim()
+      ? validatePersonName(formData.motherName, "Mother's Name")
+      : null;
+    if (fatherErr || motherErr) {
+      setError(fatherErr || motherErr || 'Invalid name entered.');
+      return;
+    }
     if (duplicateMatch) {
       setError(`Cannot create: A parent with this ${duplicateMatch.email.toLowerCase() === formData.email.toLowerCase() ? 'email' : 'phone'} already exists (${duplicateMatch.fatherName}).`);
       return;
@@ -258,7 +276,7 @@ export default function AdminParentsPage() {
         actions={
           <div className="flex items-center gap-2">
             <Link
-              href="/admin/students/admission"
+              href={`${basePath}/students/admission`}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 transition-all shadow-2xs"
             >
               <GraduationCap className="w-3.5 h-3.5" />
@@ -445,13 +463,15 @@ export default function AdminParentsPage() {
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
-                          <button
-                            onClick={() => handleDeleteParent(p)}
-                            title="Delete Parent (Unlinked only)"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          {currentRole === 'admin' && (
+                            <button
+                              onClick={() => handleDeleteParent(p)}
+                              title="Delete Parent (Unlinked only)"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -591,7 +611,7 @@ export default function AdminParentsPage() {
                   </span>
                 </h4>
                 <Link
-                  href="/admin/students/admission"
+                  href={`${basePath}/students/admission`}
                   className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
                 >
                   + Admit Sibling
@@ -692,7 +712,10 @@ export default function AdminParentsPage() {
                     type="text"
                     required
                     value={formData.fatherName}
-                    onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
+                    onChange={(e) => {
+                      const { cleaned } = sanitizePersonNameInput(e.target.value);
+                      setFormData({ ...formData, fatherName: cleaned });
+                    }}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
@@ -701,7 +724,10 @@ export default function AdminParentsPage() {
                   <input
                     type="text"
                     value={formData.motherName}
-                    onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
+                    onChange={(e) => {
+                      const { cleaned } = sanitizePersonNameInput(e.target.value);
+                      setFormData({ ...formData, motherName: cleaned });
+                    }}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
@@ -878,7 +904,10 @@ export default function AdminParentsPage() {
                         required
                         placeholder="e.g. Ramesh Kumar"
                         value={formData.fatherName}
-                        onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned } = sanitizePersonNameInput(e.target.value);
+                          setFormData({ ...formData, fatherName: cleaned });
+                        }}
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                       />
                     </div>
@@ -888,7 +917,10 @@ export default function AdminParentsPage() {
                         type="text"
                         placeholder="e.g. Anita Kumar"
                         value={formData.motherName}
-                        onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned } = sanitizePersonNameInput(e.target.value);
+                          setFormData({ ...formData, motherName: cleaned });
+                        }}
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                       />
                     </div>

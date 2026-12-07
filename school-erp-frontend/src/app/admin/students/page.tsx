@@ -8,6 +8,7 @@ import { GlassCard } from '@/components/common/GlassCard';
 import { studentService, StudentListItem } from '@/services/student.service';
 import { masterDataService, ClassItem } from '@/services/master-data.service';
 import { feeService } from '@/services/fee.service';
+import { sanitizePersonNameInput, validatePersonName } from '@/lib/validation';
 import {
   Users,
   Search,
@@ -199,6 +200,13 @@ export default function AdminStudentsPage() {
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedStudentId) return;
+
+    const firstNameErr = validatePersonName(editForm.firstName, 'First Name');
+    const lastNameErr = validatePersonName(editForm.lastName, 'Last Name');
+    if (firstNameErr || lastNameErr) {
+      setFeedbackMsg({ type: 'error', text: firstNameErr || lastNameErr || 'Invalid name entered.' });
+      return;
+    }
 
     try {
       setIsSubmitting(true);
@@ -832,7 +840,13 @@ export default function AdminStudentsPage() {
                         required
                         type="text"
                         value={editForm.firstName}
-                        onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers } = sanitizePersonNameInput(e.target.value);
+                          setEditForm({ ...editForm, firstName: cleaned });
+                          if (rejectedNumbers) {
+                            setFeedbackMsg({ type: 'error', text: 'Numbers are not allowed in First Name.' });
+                          }
+                        }}
                         className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                       />
                     </div>
@@ -842,7 +856,13 @@ export default function AdminStudentsPage() {
                         required
                         type="text"
                         value={editForm.lastName}
-                        onChange={(e) => setEditForm({ ...editForm, lastName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers } = sanitizePersonNameInput(e.target.value);
+                          setEditForm({ ...editForm, lastName: cleaned });
+                          if (rejectedNumbers) {
+                            setFeedbackMsg({ type: 'error', text: 'Numbers are not allowed in Last Name.' });
+                          }
+                        }}
                         className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                       />
                     </div>
