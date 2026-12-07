@@ -1,4 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
+import {
+  registerDecorator,
+  ValidationArguments,
+  ValidationOptions,
+} from 'class-validator';
 
 /**
  * Valid person name pattern:
@@ -9,20 +14,53 @@ import { BadRequestException } from '@nestjs/common';
 export const PERSON_NAME_REGEX = /^[\p{L}][\p{L} .'-]*$/u;
 
 export const PERSON_NAME_ERROR_MESSAGE =
-  'Name must contain only letters (numbers and special symbols are not allowed)';
+  'Name cannot contain numbers or special symbols (letters only)';
 
-export function sanitizeAndValidatePersonName(value: string, fieldLabel: string): string {
-  const trimmed = typeof value === 'string' ? value.trim() : '';
+export function getPersonNameValidationError(value: unknown, fieldLabel: string): string | null {
+  if (typeof value !== 'string') {
+    return `${fieldLabel} must be text containing letters only.`;
+  }
+  const trimmed = value.trim();
   if (!trimmed) {
-    throw new BadRequestException(`${fieldLabel} is required.`);
+    return `${fieldLabel} is required.`;
   }
   if (/\d/.test(trimmed)) {
-    throw new BadRequestException(`${fieldLabel} cannot contain numbers.`);
+    return `${fieldLabel} cannot contain numbers (0-9). Please enter letters only.`;
   }
   if (!PERSON_NAME_REGEX.test(trimmed)) {
-    throw new BadRequestException(
-      `${fieldLabel} must contain only alphabetic characters (no numbers or special characters).`,
-    );
+    return `${fieldLabel} must contain only letters (numbers and special symbols are not allowed).`;
   }
-  return trimmed;
+  return null;
+}
+
+export function IsPersonName(fieldLabel: string, validationOptions?: ValidationOptions) {
+  return function (object: object, propertyName: string) {
+    registerDecorator({
+      name: 'isPersonName',
+      target: object.constructor,
+      propertyName,
+      constraints: [fieldLabel],
+      options: validationOptions,
+      validator: {
+        validate(value: unknown) {
+          return getPersonNameValidationError(value, fieldLabel) === null;
+        },
+        defaultMessage(args: ValidationArguments) {
+          const [label] = args.constraints;
+          return (
+            getPersonNameValidationError(args.value, label) ||
+            `${label} cannot contain numbers (0-9). Please enter letters only.`
+          );
+        },
+      },
+    });
+  };
+}
+
+export function sanitizeAndValidatePersonName(value: string, fieldLabel: string): string {
+  const err = getPersonNameValidationError(value, fieldLabel);
+  if (err) {
+    throw new BadRequestException(err);
+  }
+  return value.trim();
 }

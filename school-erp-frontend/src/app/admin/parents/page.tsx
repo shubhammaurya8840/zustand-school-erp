@@ -7,7 +7,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { PageHeader } from '@/components/common/PageHeader';
 import { GlassCard } from '@/components/common/GlassCard';
 import { masterDataService, ParentModel } from '@/services/master-data.service';
-import { sanitizePersonNameInput, validatePersonName } from '@/lib/validation';
+import { sanitizePersonNameInput, validatePersonName, getNameRejectionMessage } from '@/lib/validation';
 import {
   Users,
   Search,
@@ -41,6 +41,7 @@ export default function AdminParentsPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
   // Modals state
@@ -128,6 +129,7 @@ export default function AdminParentsPage() {
       temporaryPassword: '',
     });
     setError(null);
+    setModalError(null);
     setIsEditModalOpen(true);
   };
 
@@ -147,6 +149,7 @@ export default function AdminParentsPage() {
       temporaryPassword: 'ParentPass2026!@',
     });
     setError(null);
+    setModalError(null);
     setCreatedCredentials(null);
     setIsAddModalOpen(true);
   };
@@ -167,17 +170,18 @@ export default function AdminParentsPage() {
       ? validatePersonName(formData.motherName, "Mother's Name")
       : null;
     if (fatherErr || motherErr) {
-      setError(fatherErr || motherErr || 'Invalid name entered.');
+      setModalError(fatherErr || motherErr || 'Invalid name entered.');
       return;
     }
     if (duplicateMatch) {
-      setError(`Cannot save: A parent with this ${duplicateMatch.email.toLowerCase() === formData.email.toLowerCase() ? 'email' : 'phone'} already exists (${duplicateMatch.fatherName}).`);
+      setModalError(`Cannot save: A parent with this ${duplicateMatch.email.toLowerCase() === formData.email.toLowerCase() ? 'email' : 'phone'} already exists (${duplicateMatch.fatherName}).`);
       return;
     }
 
     try {
       setActionLoading(true);
       setError(null);
+      setModalError(null);
       await masterDataService.updateParent(formData.id, {
         fatherName: formData.fatherName.trim(),
         motherName: formData.motherName?.trim() || undefined,
@@ -194,7 +198,7 @@ export default function AdminParentsPage() {
       setIsEditModalOpen(false);
       await fetchParents();
     } catch (err: any) {
-      setError(err.message || 'Failed to update parent profile.');
+      setModalError(err.message || 'Failed to update parent profile.');
     } finally {
       setActionLoading(false);
     }
@@ -208,17 +212,18 @@ export default function AdminParentsPage() {
       ? validatePersonName(formData.motherName, "Mother's Name")
       : null;
     if (fatherErr || motherErr) {
-      setError(fatherErr || motherErr || 'Invalid name entered.');
+      setModalError(fatherErr || motherErr || 'Invalid name entered.');
       return;
     }
     if (duplicateMatch) {
-      setError(`Cannot create: A parent with this ${duplicateMatch.email.toLowerCase() === formData.email.toLowerCase() ? 'email' : 'phone'} already exists (${duplicateMatch.fatherName}).`);
+      setModalError(`Cannot create: A parent with this ${duplicateMatch.email.toLowerCase() === formData.email.toLowerCase() ? 'email' : 'phone'} already exists (${duplicateMatch.fatherName}).`);
       return;
     }
 
     try {
       setActionLoading(true);
       setError(null);
+      setModalError(null);
       const res = await masterDataService.createParent({
         fatherName: formData.fatherName.trim(),
         motherName: formData.motherName?.trim() || undefined,
@@ -238,7 +243,7 @@ export default function AdminParentsPage() {
       setSuccess(`Parent account for ${formData.fatherName} registered successfully.`);
       await fetchParents();
     } catch (err: any) {
-      setError(err.message || 'Failed to register parent.');
+      setModalError(err.message || 'Failed to register parent.');
     } finally {
       setActionLoading(false);
     }
@@ -697,6 +702,13 @@ export default function AdminParentsPage() {
               </button>
             </div>
 
+            {modalError && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <span>{modalError}</span>
+              </div>
+            )}
+
             {duplicateMatch && (
               <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
@@ -713,8 +725,10 @@ export default function AdminParentsPage() {
                     required
                     value={formData.fatherName}
                     onChange={(e) => {
-                      const { cleaned } = sanitizePersonNameInput(e.target.value);
+                      const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
                       setFormData({ ...formData, fatherName: cleaned });
+                      const rej = getNameRejectionMessage("Father's Name", rejectedNumbers, rejectedSymbols);
+                      if (rej) setModalError(rej);
                     }}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                   />
@@ -725,8 +739,10 @@ export default function AdminParentsPage() {
                     type="text"
                     value={formData.motherName}
                     onChange={(e) => {
-                      const { cleaned } = sanitizePersonNameInput(e.target.value);
+                      const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
                       setFormData({ ...formData, motherName: cleaned });
+                      const rej = getNameRejectionMessage("Mother's Name", rejectedNumbers, rejectedSymbols);
+                      if (rej) setModalError(rej);
                     }}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                   />
@@ -888,6 +904,13 @@ export default function AdminParentsPage() {
               </div>
             ) : (
               <>
+                {modalError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                    <span>{modalError}</span>
+                  </div>
+                )}
+
                 {duplicateMatch && (
                   <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
@@ -905,8 +928,10 @@ export default function AdminParentsPage() {
                         placeholder="e.g. Ramesh Kumar"
                         value={formData.fatherName}
                         onChange={(e) => {
-                          const { cleaned } = sanitizePersonNameInput(e.target.value);
+                          const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
                           setFormData({ ...formData, fatherName: cleaned });
+                          const rej = getNameRejectionMessage("Father's Name", rejectedNumbers, rejectedSymbols);
+                          if (rej) setModalError(rej);
                         }}
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                       />
@@ -918,8 +943,10 @@ export default function AdminParentsPage() {
                         placeholder="e.g. Anita Kumar"
                         value={formData.motherName}
                         onChange={(e) => {
-                          const { cleaned } = sanitizePersonNameInput(e.target.value);
+                          const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
                           setFormData({ ...formData, motherName: cleaned });
+                          const rej = getNameRejectionMessage("Mother's Name", rejectedNumbers, rejectedSymbols);
+                          if (rej) setModalError(rej);
                         }}
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400"
                       />

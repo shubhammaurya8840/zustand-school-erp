@@ -104,11 +104,30 @@ class ApiClient {
       const json = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        const errorMsg =
-          json.message === 'Validation failed' && Array.isArray(json.errors) && json.errors.length > 0
-            ? json.errors.join(', ')
-            : json.message ||
-              (Array.isArray(json.errors) ? json.errors.join(', ') : 'Server request failed');
+        const formatErrorList = (list: any[]): string =>
+          list
+            .map((item) => {
+              if (typeof item === 'string') return item;
+              if (item && typeof item === 'object') {
+                if (typeof item.message === 'string') return item.message;
+                if (item.constraints && typeof item.constraints === 'object') {
+                  return Object.values(item.constraints).join(' • ');
+                }
+              }
+              return String(item);
+            })
+            .filter(Boolean)
+            .join(' • ');
+
+        let errorMsg = 'Server request failed';
+        if (Array.isArray(json.errors) && json.errors.length > 0) {
+          const detailed = formatErrorList(json.errors);
+          errorMsg = detailed || json.message || errorMsg;
+        } else if (Array.isArray(json.message) && json.message.length > 0) {
+          errorMsg = formatErrorList(json.message);
+        } else if (typeof json.message === 'string' && json.message.trim()) {
+          errorMsg = json.message;
+        }
         throw new ApiError(errorMsg, response.status, json.errors);
       }
 

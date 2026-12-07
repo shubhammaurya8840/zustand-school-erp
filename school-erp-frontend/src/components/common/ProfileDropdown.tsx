@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { UserRole } from '@/types';
 import { authService, UserSession } from '@/services/auth.service';
+import { getVerifiedAuthSession } from '@/lib/role-auth';
 import { GlassCard } from './GlassCard';
 import {
   ChevronDown,
@@ -27,20 +29,34 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({ currentRole })
   const [passwordStatus, setPasswordStatus] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
+  const pathname = usePathname();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [storedUser, setStoredUser] = useState<UserSession | null>(null);
 
   useEffect(() => {
-    setStoredUser(authService.getStoredUser());
+    const syncUser = () => {
+      const verified = getVerifiedAuthSession();
+      setStoredUser(verified?.user || authService.getStoredUser());
+    };
+    syncUser();
 
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'zustand_erp_token' || e.key === 'zustand_erp_user' || e.key === null) {
+        syncUser();
+      }
+    };
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
+    window.addEventListener('storage', handleStorage);
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [pathname, currentRole]);
 
   const handleLogout = () => {
     authService.logout();

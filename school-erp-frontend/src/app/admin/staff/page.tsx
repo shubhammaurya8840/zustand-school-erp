@@ -24,6 +24,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { GlassButton } from '@/components/ui/GlassButton';
 import { staffService, StaffListItem } from '@/services/staff.service';
+import { sanitizePersonNameInput, validatePersonName, getNameRejectionMessage } from '@/lib/validation';
 
 export default function AdminStaffPage() {
   const [staffList, setStaffList] = useState<StaffListItem[]>([]);
@@ -33,6 +34,7 @@ export default function AdminStaffPage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
 
   // New staff form state
   const [formData, setFormData] = useState({
@@ -81,6 +83,7 @@ export default function AdminStaffPage() {
   });
 
   const handleOpenEdit = (st: StaffListItem) => {
+    setModalError(null);
     setEditingStaff(st);
     setEditFormData({
       firstName: st.firstName || '',
@@ -97,9 +100,16 @@ export default function AdminStaffPage() {
   const handleUpdateStaff = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingStaff) return;
+    const firstErr = validatePersonName(editFormData.firstName, 'First Name');
+    const lastErr = validatePersonName(editFormData.lastName, 'Last Name');
+    if (firstErr || lastErr) {
+      setModalError(firstErr || lastErr || 'Please enter valid alphabetic names.');
+      return;
+    }
     try {
       setSubmitting(true);
       setMessage(null);
+      setModalError(null);
       await staffService.update(editingStaff.id, {
         firstName: editFormData.firstName.trim(),
         lastName: editFormData.lastName.trim(),
@@ -114,13 +124,14 @@ export default function AdminStaffPage() {
       setEditingStaff(null);
       loadStaff();
     } catch (err: any) {
-      setMessage({ type: 'error', text: err?.message || 'Failed to update staff member' });
+      setModalError(err?.message || 'Failed to update staff member');
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleOpenAddModal = () => {
+    setModalError(null);
     setIsAddModalOpen(true);
     generateAndSetEmployeeId(formData.role || 'TEACHER');
   };
@@ -166,10 +177,21 @@ export default function AdminStaffPage() {
 
   const handleCreateStaff = async (e: React.FormEvent) => {
     e.preventDefault();
+    const firstErr = validatePersonName(formData.firstName, 'First Name');
+    const lastErr = validatePersonName(formData.lastName, 'Last Name');
+    if (firstErr || lastErr) {
+      setModalError(firstErr || lastErr || 'Please enter valid alphabetic names.');
+      return;
+    }
     try {
       setSubmitting(true);
       setMessage(null);
-      await staffService.create(formData);
+      setModalError(null);
+      await staffService.create({
+        ...formData,
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+      });
       setMessage({ type: 'success', text: `Staff member ${formData.firstName} ${formData.lastName} created successfully with ID ${formData.employeeId}!` });
       setIsAddModalOpen(false);
       setFormData({
@@ -187,7 +209,7 @@ export default function AdminStaffPage() {
       });
       loadStaff();
     } catch (err: any) {
-      setMessage({ type: 'error', text: err.message || 'Failed to register staff member' });
+      setModalError(err.message || 'Failed to register staff member');
     } finally {
       setSubmitting(false);
     }
@@ -406,6 +428,12 @@ export default function AdminStaffPage() {
                 </div>
 
                 <form onSubmit={handleCreateStaff} className="space-y-4">
+                  {modalError && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+                      <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                      <span>{modalError}</span>
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div>
                       <div className="flex items-center justify-between mb-1">
@@ -457,7 +485,12 @@ export default function AdminStaffPage() {
                         required
                         placeholder="e.g. Vikram"
                         value={formData.firstName}
-                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
+                          setFormData({ ...formData, firstName: cleaned });
+                          const rej = getNameRejectionMessage('First Name', rejectedNumbers, rejectedSymbols);
+                          if (rej) setModalError(rej);
+                        }}
                         className="w-full px-3 py-2 rounded-xl bg-white/70 border border-navy/10 text-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
                       />
                     </div>
@@ -469,7 +502,12 @@ export default function AdminStaffPage() {
                         required
                         placeholder="e.g. Verma"
                         value={formData.lastName}
-                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
+                          setFormData({ ...formData, lastName: cleaned });
+                          const rej = getNameRejectionMessage('Last Name', rejectedNumbers, rejectedSymbols);
+                          if (rej) setModalError(rej);
+                        }}
                         className="w-full px-3 py-2 rounded-xl bg-white/70 border border-navy/10 text-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
                       />
                     </div>
@@ -616,6 +654,12 @@ export default function AdminStaffPage() {
                 </div>
 
                 <form onSubmit={handleUpdateStaff} className="space-y-4">
+                  {modalError && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+                      <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                      <span>{modalError}</span>
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div>
                       <label className="block text-slate-800 font-bold mb-1">First Name *</label>
@@ -623,7 +667,12 @@ export default function AdminStaffPage() {
                         type="text"
                         required
                         value={editFormData.firstName}
-                        onChange={(e) => setEditFormData({ ...editFormData, firstName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
+                          setEditFormData({ ...editFormData, firstName: cleaned });
+                          const rej = getNameRejectionMessage('First Name', rejectedNumbers, rejectedSymbols);
+                          if (rej) setModalError(rej);
+                        }}
                         className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-2xs"
                       />
                     </div>
@@ -634,7 +683,12 @@ export default function AdminStaffPage() {
                         type="text"
                         required
                         value={editFormData.lastName}
-                        onChange={(e) => setEditFormData({ ...editFormData, lastName: e.target.value })}
+                        onChange={(e) => {
+                          const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(e.target.value);
+                          setEditFormData({ ...editFormData, lastName: cleaned });
+                          const rej = getNameRejectionMessage('Last Name', rejectedNumbers, rejectedSymbols);
+                          if (rej) setModalError(rej);
+                        }}
                         className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-2xs"
                       />
                     </div>

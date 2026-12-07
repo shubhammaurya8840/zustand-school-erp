@@ -1,16 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsString, IsEmail, IsOptional, Matches } from 'class-validator';
-import { PERSON_NAME_REGEX } from '../../../common/validators/name.validator';
+import { IsNotEmpty, IsString, IsEmail, IsOptional } from 'class-validator';
+import { IsPersonName } from '../../../common/validators/name.validator';
 
 export class CreateParentDto {
   @ApiProperty({ example: 'Rajesh Sharma' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
-  @IsNotEmpty({ message: 'Father name is required' })
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'Father name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsNotEmpty({ message: 'Father Name is required.' })
+  @IsPersonName('Father Name')
   fatherName: string;
 
   @ApiPropertyOptional({ example: 'Sunita Sharma' })
@@ -19,9 +17,7 @@ export class CreateParentDto {
     typeof value === 'string' && value.trim() === '' ? undefined : typeof value === 'string' ? value.trim() : value,
   )
   @IsString()
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'Mother name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsPersonName('Mother Name')
   motherName?: string;
 
   @ApiPropertyOptional({ example: 'Guardian Name' })
@@ -30,9 +26,7 @@ export class CreateParentDto {
     typeof value === 'string' && value.trim() === '' ? undefined : typeof value === 'string' ? value.trim() : value,
   )
   @IsString()
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'Guardian name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsPersonName('Guardian Name')
   guardianName?: string;
 
   @ApiProperty({ example: '+91 98765 12345' })

@@ -8,7 +8,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { GlassCard } from '@/components/common/GlassCard';
 import { studentService } from '@/services/student.service';
 import { masterDataService, ClassItem, SectionItem, ParentModel } from '@/services/master-data.service';
-import { sanitizePersonNameInput, validatePersonName } from '@/lib/validation';
+import { sanitizePersonNameInput, validatePersonName, getNameRejectionMessage } from '@/lib/validation';
 import {
   UserPlus,
   ArrowLeft,
@@ -80,17 +80,14 @@ export default function AdminStudentAdmissionPage() {
   ) => {
     const { cleaned, rejectedNumbers, rejectedSymbols } = sanitizePersonNameInput(rawValue);
     setter(cleaned);
-    if (rejectedNumbers) {
+    const rejectionMsg = getNameRejectionMessage(label, rejectedNumbers, rejectedSymbols);
+    if (rejectionMsg) {
       setFieldErrors((prev) => ({
         ...prev,
-        [field]: `Numbers are not allowed in ${label}. Please enter letters only.`,
+        [field]: rejectionMsg,
       }));
-    } else if (rejectedSymbols) {
-      setFieldErrors((prev) => ({
-        ...prev,
-        [field]: `Special characters are not allowed in ${label}.`,
-      }));
-    } else {
+      setError(rejectionMsg);
+    } else if (!cleaned) {
       setFieldErrors((prev) => ({ ...prev, [field]: null }));
     }
   };
@@ -401,12 +398,11 @@ export default function AdminStudentAdmissionPage() {
                     placeholder="e.g. Diya"
                     value={firstName}
                     onChange={(e) => handleNameFieldChange('firstName', e.target.value, setFirstName, 'First Name')}
-                    onBlur={() =>
-                      setFieldErrors((prev) => ({
-                        ...prev,
-                        firstName: validatePersonName(firstName, 'First Name'),
-                      }))
-                    }
+                    onBlur={() => {
+                      const err = validatePersonName(firstName, 'First Name');
+                      setFieldErrors((prev) => ({ ...prev, firstName: err }));
+                      if (!err && error?.includes('First Name')) setError(null);
+                    }}
                     className={`w-full px-3 py-2 bg-white/70 border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
                       fieldErrors.firstName
                         ? 'border-rose-400 focus:ring-rose-400'
@@ -428,12 +424,11 @@ export default function AdminStudentAdmissionPage() {
                     placeholder="e.g. Verma"
                     value={lastName}
                     onChange={(e) => handleNameFieldChange('lastName', e.target.value, setLastName, 'Last Name')}
-                    onBlur={() =>
-                      setFieldErrors((prev) => ({
-                        ...prev,
-                        lastName: validatePersonName(lastName, 'Last Name'),
-                      }))
-                    }
+                    onBlur={() => {
+                      const err = validatePersonName(lastName, 'Last Name');
+                      setFieldErrors((prev) => ({ ...prev, lastName: err }));
+                      if (!err && error?.includes('Last Name')) setError(null);
+                    }}
                     className={`w-full px-3 py-2 bg-white/70 border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
                       fieldErrors.lastName
                         ? 'border-rose-400 focus:ring-rose-400'
@@ -699,6 +694,13 @@ export default function AdminStudentAdmissionPage() {
                           onChange={(e) =>
                             handleNameFieldChange('fatherName', e.target.value, setNewParentFatherName, "Father's Name")
                           }
+                          onBlur={() => {
+                            if (parentMode === 'new') {
+                              const err = validatePersonName(newParentFatherName, "Father's Name");
+                              setFieldErrors((prev) => ({ ...prev, fatherName: err }));
+                              if (!err && error?.includes("Father's Name")) setError(null);
+                            }
+                          }}
                           className={`w-full px-3 py-2 bg-white border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
                             fieldErrors.fatherName
                               ? 'border-rose-400 focus:ring-rose-400'
@@ -721,6 +723,15 @@ export default function AdminStudentAdmissionPage() {
                           onChange={(e) =>
                             handleNameFieldChange('motherName', e.target.value, setNewParentMotherName, "Mother's Name")
                           }
+                          onBlur={() => {
+                            if (parentMode === 'new' && newParentMotherName.trim()) {
+                              const err = validatePersonName(newParentMotherName, "Mother's Name");
+                              setFieldErrors((prev) => ({ ...prev, motherName: err }));
+                              if (!err && error?.includes("Mother's Name")) setError(null);
+                            } else {
+                              setFieldErrors((prev) => ({ ...prev, motherName: null }));
+                            }
+                          }}
                           className={`w-full px-3 py-2 bg-white border rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 shadow-2xs ${
                             fieldErrors.motherName
                               ? 'border-rose-400 focus:ring-rose-400'

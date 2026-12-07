@@ -1,8 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsString, IsInt, IsDateString, IsOptional, IsEnum, Matches } from 'class-validator';
+import { IsNotEmpty, IsString, IsInt, IsDateString, IsOptional, IsEnum } from 'class-validator';
 import { StudentStatus } from '@prisma/client';
-import { PERSON_NAME_REGEX } from '../../../common/validators/name.validator';
+import { IsPersonName } from '../../../common/validators/name.validator';
 
 export class CreateStudentDto {
   @ApiProperty({ example: 'ADM-2026-0105' })
@@ -17,19 +17,15 @@ export class CreateStudentDto {
   @ApiProperty({ example: 'Aarav' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
-  @IsNotEmpty({ message: 'First name is required' })
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'First name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsNotEmpty({ message: 'First Name is required.' })
+  @IsPersonName('First Name')
   firstName: string;
 
   @ApiProperty({ example: 'Sharma' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
-  @IsNotEmpty({ message: 'Last name is required' })
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'Last name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsNotEmpty({ message: 'Last Name is required.' })
+  @IsPersonName('Last Name')
   lastName: string;
 
   @ApiProperty({ example: '2010-08-15' })
@@ -94,9 +90,7 @@ export class UpdateStudentDto {
     typeof value === 'string' && value.trim() === '' ? undefined : typeof value === 'string' ? value.trim() : value,
   )
   @IsString()
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'First name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsPersonName('First Name')
   firstName?: string;
 
   @ApiPropertyOptional({ example: 'Sharma' })
@@ -105,9 +99,7 @@ export class UpdateStudentDto {
     typeof value === 'string' && value.trim() === '' ? undefined : typeof value === 'string' ? value.trim() : value,
   )
   @IsString()
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'Last name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsPersonName('Last Name')
   lastName?: string;
 
   @ApiPropertyOptional({ example: 'Flat 505, Palm Heights, New Delhi' })

@@ -33,8 +33,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message = resObj.message || message;
       errors = resObj.error || null;
       if (Array.isArray(resObj.message)) {
-        message = 'Validation failed';
         errors = resObj.message;
+        message =
+          resObj.message.length > 0
+            ? resObj.message.join(' • ')
+            : 'Validation failed';
       }
     } else if (typeof exceptionResponse === 'string') {
       message = exceptionResponse;

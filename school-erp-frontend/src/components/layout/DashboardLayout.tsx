@@ -66,17 +66,26 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
   useIsomorphicLayoutEffect(() => {
     verifyAccess();
-  }, [verifyAccess]);
+  }, [verifyAccess, pathname]);
 
-  // Also guard against role/account changes happening in another tab
+  // Guard against role/account changes, tab focus, or browser back/forward cache (bfcache)
   useEffect(() => {
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'zustand_erp_token' || e.key === 'zustand_erp_user' || e.key === null) {
         verifyAccess();
       }
     };
+    const handleFocusOrShow = () => {
+      verifyAccess();
+    };
     window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+    window.addEventListener('focus', handleFocusOrShow);
+    window.addEventListener('pageshow', handleFocusOrShow);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('focus', handleFocusOrShow);
+      window.removeEventListener('pageshow', handleFocusOrShow);
+    };
   }, [verifyAccess]);
 
   if (authState.status !== 'authorized' || !authState.verifiedRole) {

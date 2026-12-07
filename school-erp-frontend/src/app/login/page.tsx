@@ -6,6 +6,7 @@ import { SchoolLogo } from '@/components/common/SchoolLogo';
 import { GlassCard } from '@/components/common/GlassCard';
 import { Eye, EyeOff, Lock, User, ArrowRight, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
 import { authService } from '@/services/auth.service';
+import { backendRoleToPanelRole, getDashboardPathForPanel } from '@/lib/role-auth';
 
 const DEMO_ROLES = [
   { label: 'Admin', email: 'admin@zustand.edu', pass: 'AdminSecure2026!@' },
@@ -45,9 +46,10 @@ function LoginForm() {
 
     try {
       const response = await authService.login(identifier, password);
-      // Redirect to actual role dashboard assigned by backend
-      const target = response.user.targetDashboard || '/admin/dashboard';
-      router.push(target);
+      // Redirect strictly to the verified role dashboard assigned for this user
+      const panelRole = backendRoleToPanelRole(response.user.role);
+      const target = response.user.targetDashboard || (panelRole ? getDashboardPathForPanel(panelRole) : '/login');
+      router.replace(target);
     } catch (err: any) {
       setErrorMessage(err.message || 'Authentication failed. Please verify credentials.');
     } finally {

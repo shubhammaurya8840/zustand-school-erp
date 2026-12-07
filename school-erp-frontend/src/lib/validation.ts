@@ -29,6 +29,20 @@ export function sanitizePersonNameInput(raw: string): NameSanitizeResult {
   };
 }
 
+export function getNameRejectionMessage(
+  fieldLabel: string,
+  rejectedNumbers: boolean,
+  rejectedSymbols: boolean,
+): string | null {
+  if (rejectedNumbers) {
+    return `${fieldLabel} cannot contain numbers (0-9). Please enter letters only.`;
+  }
+  if (rejectedSymbols) {
+    return `${fieldLabel} cannot contain special characters. Please enter letters only.`;
+  }
+  return null;
+}
+
 /**
  * Validates a complete name field on blur or form submission.
  * Returns null if valid, or a user-facing error message string.
@@ -39,7 +53,7 @@ export function validatePersonName(value: string, fieldLabel: string): string | 
     return `${fieldLabel} is required.`;
   }
   if (/\d/.test(trimmed)) {
-    return `${fieldLabel} cannot contain numbers. Please enter alphabets only.`;
+    return `${fieldLabel} cannot contain numbers (0-9). Please enter letters only.`;
   }
   if (!PERSON_NAME_REGEX.test(trimmed)) {
     return `${fieldLabel} must contain only letters (numbers and special symbols are not allowed).`;

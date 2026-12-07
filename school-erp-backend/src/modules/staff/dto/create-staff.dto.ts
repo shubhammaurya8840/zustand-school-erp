@@ -1,8 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsString, IsEmail, IsEnum, IsDateString, IsOptional, Matches } from 'class-validator';
+import { IsNotEmpty, IsString, IsEmail, IsEnum, IsDateString, IsOptional } from 'class-validator';
 import { Role } from '../../../common/enums/role.enum';
-import { PERSON_NAME_REGEX } from '../../../common/validators/name.validator';
+import { IsPersonName } from '../../../common/validators/name.validator';
 
 export class CreateStaffDto {
   @ApiProperty({ example: 'EMP-2026-088' })
@@ -13,19 +13,15 @@ export class CreateStaffDto {
   @ApiProperty({ example: 'Vandana' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
-  @IsNotEmpty({ message: 'First name is required' })
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'First name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsNotEmpty({ message: 'First Name is required.' })
+  @IsPersonName('First Name')
   firstName: string;
 
   @ApiProperty({ example: 'Verma' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
-  @IsNotEmpty({ message: 'Last name is required' })
-  @Matches(PERSON_NAME_REGEX, {
-    message: 'Last name must contain only letters (numbers and special symbols are not allowed)',
-  })
+  @IsNotEmpty({ message: 'Last Name is required.' })
+  @IsPersonName('Last Name')
   lastName: string;
 
   @ApiProperty({ enum: Role, example: Role.TEACHER })
