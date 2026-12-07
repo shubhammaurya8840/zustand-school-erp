@@ -285,7 +285,7 @@ export default function AdminDashboardPage() {
         />
 
         {/* Real Institutional Health Overview */}
-        <div className="bg-white/70 backdrop-blur-md rounded-2xl p-5 border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+        <div className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
               <h3 className="text-sm font-bold text-slate-800 tracking-tight">
@@ -323,11 +323,13 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <MiniCalendar />
+        <div className="hidden md:block">
+          <MiniCalendar />
+        </div>
       </div>
 
-      {/* Row 4: Class-wise Student Strength Breakdown */}
-      <div className="mb-6">
+      {/* Row 4: Class-wise Student Strength Breakdown (desktop/tablet) */}
+      <div className="hidden md:block mb-6">
         <GlassCard padding="md">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-white/70">
             <div>
@@ -365,8 +367,8 @@ export default function AdminDashboardPage() {
         </GlassCard>
       </div>
 
-      {/* Row 5: Announcements Section */}
-      <div className="mb-6">
+      {/* Row 5: Announcements Section (desktop/tablet) */}
+      <div className="hidden md:block mb-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-800 tracking-tight">
             Institutional Notices & Announcements
@@ -376,8 +378,8 @@ export default function AdminDashboardPage() {
         <AnnouncementsWidget limit={2} />
       </div>
 
-      {/* Row 6: Recent Students and Recent Fee Payments Data Tables */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      {/* Row 6: Recent Students and Recent Fee Payments Data Tables (desktop/tablet; mobile uses sidebar menu) */}
+      <div className="hidden md:grid grid-cols-1 xl:grid-cols-2 gap-6">
         <DataTable
           title="Recent Student Admissions"
           subtitle="Real-time admissions from PostgreSQL"

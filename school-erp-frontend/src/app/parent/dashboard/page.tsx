@@ -111,10 +111,10 @@ export default function ParentDashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => alert(`Downloading Term 1 Academic Report for ${studentFullName}`)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 text-xs font-semibold border border-white/90 shadow-2xs transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
                 type="button"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ export default function ParentDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-            <div className="lg:col-span-2">
+            <div className="hidden md:block lg:col-span-2">
               <GlassCard padding="md" className="h-full">
                 <h3 className="text-sm font-bold text-slate-800 tracking-tight mb-3">
                   Curriculum Performance & Subject Evaluation
@@ -212,7 +212,7 @@ export default function ParentDashboardPage() {
         </>
       )}
 
-      <div className="mb-6">
+      <div className="hidden md:block mb-6">
         <AnnouncementsWidget limit={2} />
       </div>
     </DashboardLayout>

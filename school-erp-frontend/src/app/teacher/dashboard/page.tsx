@@ -176,7 +176,7 @@ export default function TeacherDashboardPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => loadData()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white text-slate-700 text-xs font-semibold border border-white/80 shadow-2xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Sync Workspace</span>
@@ -331,9 +331,9 @@ export default function TeacherDashboardPage() {
         </div>
       )}
 
-      {/* Roster & Attendance Details */}
+      {/* Roster & Attendance Details (full roster table hidden on mobile; accessible via sidebar menu) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div className="lg:col-span-2">
+        <div className="hidden md:block lg:col-span-2">
           <DataTable
             title={
               activeCohort

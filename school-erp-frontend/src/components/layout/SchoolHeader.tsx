@@ -29,7 +29,7 @@ export const SchoolHeader: React.FC<SchoolHeaderProps> = ({
   const [session, setSession] = useState('2026–2027');
 
   return (
-    <header className="w-full glass-panel sticky top-0 z-40 px-2.5 sm:px-5 lg:px-6 py-2 sm:py-3 border-b border-white/60">
+    <header className="w-full glass-header sticky top-0 z-40 px-2.5 sm:px-5 lg:px-6 py-2 sm:py-3">
       <div className="max-w-[1720px] mx-auto flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         {/* Left Section: Mobile Menu Trigger + School Brand */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 md:flex-initial">

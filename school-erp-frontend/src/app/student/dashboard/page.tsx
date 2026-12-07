@@ -7,7 +7,6 @@ import {
   Calendar,
   Award,
   FileText,
-  CheckCircle2,
   Key,
   RefreshCw,
   Bell,
@@ -164,24 +163,38 @@ export default function StudentDashboardPage() {
         />
       </div>
 
-      {/* Row 2: Enrolled Cohort, Attendance Quick Card, Pending Homework */}
+      {/* Row 2: Attendance Gauge, Enrolled Academic Cohort & Calendar (same executive layout as Admin) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <AttendanceGauge
+          percentage={attendancePercent}
+          label="Term Presence Rate"
+          subtext="Verified class roll call percentage"
+        />
+
         <GlassCard padding="md" className="flex flex-col justify-between h-full">
           <div>
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/70">
               <h3 className="text-sm font-bold text-slate-800 tracking-tight">Enrolled Academic Cohort</h3>
               <BookOpen className="w-4 h-4 text-indigo-600" />
             </div>
-            <div className="space-y-1.5 py-2">
+            <div className="space-y-2 py-2">
               <div className="text-base font-extrabold text-indigo-950">
                 {student?.class?.name || 'Class Enrolled'}
                 {student?.section?.name ? ` — Section ${student.section.name}` : ''}
               </div>
-              <div className="text-xs text-slate-600 font-mono">
-                Admission No: <span className="font-bold text-slate-800">{student?.admissionNo || 'N/A'}</span>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-500">Admission No:</span>
+                <span className="font-mono font-bold text-slate-800">{student?.admissionNo || 'N/A'}</span>
               </div>
-              <div className="text-xs text-slate-600 font-mono">
-                Roll Number: <span className="font-bold text-slate-800">#{student?.rollNo || 1}</span>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-500">Roll Number:</span>
+                <span className="font-mono font-bold text-slate-800">#{student?.rollNo || 1}</span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-500">Attendance Status:</span>
+                <span className={`font-bold ${attendancePercent >= 75 ? 'text-teal-700' : 'text-amber-700'}`}>
+                  {attendancePercent}% Present
+                </span>
               </div>
             </div>
           </div>
@@ -193,25 +206,13 @@ export default function StudentDashboardPage() {
           </Link>
         </GlassCard>
 
-        <GlassCard padding="md" className="flex flex-col justify-between h-full">
-          <div>
-            <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/70">
-              <h3 className="text-sm font-bold text-slate-800 tracking-tight">Attendance Compliance</h3>
-              <CheckCircle2 className="w-4 h-4 text-teal-600" />
-            </div>
-            <div className="py-2">
-              <div className="text-2xl font-black text-teal-600">{attendancePercent}%</div>
-              <p className="text-xs text-slate-500 mt-1">Official term roll call register compliance</p>
-            </div>
-          </div>
-          <Link
-            href="/student/attendance"
-            className="mt-3 pt-2 border-t border-white/60 text-xs font-bold text-teal-700 hover:underline inline-flex items-center gap-1"
-          >
-            <span>Roll Call Details</span> &rarr;
-          </Link>
-        </GlassCard>
+        <div className="hidden md:block">
+          <MiniCalendar />
+        </div>
+      </div>
 
+      {/* Row 3: Homework & Exam Grades Quick Feed (desktop/tablet; mobile uses sidebar navigation) */}
+      <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <GlassCard padding="md" className="flex flex-col justify-between h-full">
           <div>
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/70">
@@ -246,15 +247,6 @@ export default function StudentDashboardPage() {
             <span>Open Tasks Board</span> &rarr;
           </Link>
         </GlassCard>
-      </div>
-
-      {/* Row 3: Attendance Gauge, Published Results, Calendar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <AttendanceGauge
-          percentage={attendancePercent}
-          label="Term Presence Rate"
-          subtext="Verified class roll call percentage"
-        />
 
         <GlassCard padding="md" className="flex flex-col justify-between h-full">
           <div>
@@ -292,12 +284,10 @@ export default function StudentDashboardPage() {
             <span>View Full Report Card</span> &rarr;
           </Link>
         </GlassCard>
-
-        <MiniCalendar />
       </div>
 
-      {/* Row 4: Announcements Feed */}
-      <div className="mb-4">
+      {/* Row 4: Announcements Feed (desktop/tablet; mobile accesses Notices via sidebar) */}
+      <div className="hidden md:block mb-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-800 tracking-tight flex items-center gap-2">
             <Bell className="w-4 h-4 text-indigo-600" />

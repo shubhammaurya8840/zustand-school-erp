@@ -132,14 +132,14 @@ export default function AccountantDashboardPage() {
             </Link>
             <Link
               href="/accountant/staff"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 text-xs font-semibold border border-white/90 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <GraduationCap className="w-3.5 h-3.5 text-purple-600" />
               <span>Add Staff</span>
             </Link>
             <Link
               href="/accountant/library"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 text-xs font-semibold border border-white/90 shadow-2xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/55 hover:bg-white/80 text-slate-700 text-xs font-semibold border border-white/70 shadow-2xs transition-all"
             >
               <BookMarked className="w-3.5 h-3.5 text-indigo-600" />
               <span>Add Book</span>
@@ -192,8 +192,8 @@ export default function AccountantDashboardPage() {
         />
       </div>
 
-      {/* Main Ledger Table and Calendar */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+      {/* Main Ledger Table and Calendar (desktop/tablet; mobile accesses Receipts Ledger via sidebar) */}
+      <div className="hidden md:grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <div className="lg:col-span-2">
           <DataTable
             title="Recent Manual Fee Receipts"
